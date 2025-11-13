@@ -7,12 +7,12 @@
 mixin Payable {
   double calculateSalary(double baseSalary, double bonus) {
     // TODO: Calculate total salary (base + bonus)
-    return 0.0; // Placeholder - replace with actual implementation
+    return baseSalary + bonus; // Placeholder - replace with actual implementation
   }
   
   void processPayment(double amount) {
     // TODO: Process payment
-    // Add your implementation here
+    print("Payment processed: $amount");
   }
 }
 
@@ -21,7 +21,7 @@ mixin Payable {
 mixin Reportable {
   String generateReport(String employeeName, String department) {
     // TODO: Generate report
-    return ""; // Placeholder - replace with actual implementation
+    return "Report: Monthly report for $employeeName in $department department"; // Placeholder - replace with actual implementation
   }
 }
 
@@ -58,19 +58,26 @@ class Manager extends Employee with Payable, Reportable {
   @override
   String getJobTitle() {
     // TODO: Return manager job title
-    return ""; // Placeholder - replace with actual implementation
+    return "Manager"; // Placeholder - replace with actual implementation
   }
   
   @override
   double getBaseSalary() {
     // TODO: Return manager base salary
-    return 0.0; // Placeholder - replace with actual implementation
+    return 8000.0; // Placeholder - replace with actual implementation
   }
   
   @override
   void displayInfo() {
     // TODO: Override to show manager-specific info
-    // Add your implementation here
+    print("Manager: $name (ID: $id, Department: $department, Team Size: $teamSize)");
+    print("Job Title: ${getJobTitle()}");
+    print("Base Salary: ${getBaseSalary()}");
+    double totalSalary = calculateSalary(getBaseSalary(), 1000.0);
+    print("Calculated Salary: $totalSalary");
+    processPayment(totalSalary);
+    print(generateReport(name, department));
+    print("");
   }
 }
 
@@ -85,19 +92,25 @@ class Developer extends Employee with Payable {
   @override
   String getJobTitle() {
     // TODO: Return developer job title
-    return ""; // Placeholder - replace with actual implementation
+    return "Senior Developer"; // Placeholder - replace with actual implementation
   }
   
   @override
   double getBaseSalary() {
     // TODO: Return developer base salary
-    return 0.0; // Placeholder - replace with actual implementation
+    return 6000.0; // Placeholder - replace with actual implementation
   }
   
   @override
   void displayInfo() {
     // TODO: Override to show developer-specific info
-    // Add your implementation here
+    print("Developer: $name (ID: $id, Department: $department, Language: $programmingLanguage)");
+    print("Job Title: ${getJobTitle()}");
+    print("Base Salary: ${getBaseSalary()}");
+    double totalSalary = calculateSalary(getBaseSalary(), 500.0);
+    print("Calculated Salary: $totalSalary");
+    processPayment(totalSalary);
+    print("");
   }
 }
 
@@ -109,9 +122,14 @@ void main() {
   //    - Display all employee information
   
   // TODO: Create employees
+  Manager manager = Manager("John Smith", "M001", "IT", 5);
+  Developer developer = Developer("Alice Johnson", "D001", "IT", "Dart");
+
   
   // TODO: Demonstrate salary calculation with bonus
   
   // TODO: Display employee information
+  manager.displayInfo();
+  developer.displayInfo();
   
 }
